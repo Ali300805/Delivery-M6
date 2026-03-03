@@ -11,6 +11,6 @@ public interface ExerciseRepository extends JpaRepository<Exercise, Long> {
 
     List<Exercise> findByDifficulty(String difficulty);
 
-    List<Exercise> findByTitleContainingIgnoreCase(String title);
+    List<Exercise> findByTopicContainingIgnoreCase(String topic);
 
 }

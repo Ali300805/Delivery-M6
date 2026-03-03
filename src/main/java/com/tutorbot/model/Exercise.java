@@ -11,25 +11,21 @@ public class Exercise {
     private Long id;
 
     @Column(nullable = false)
-    private String title;
+    private String topic;
 
-    @Column(columnDefinition = "TEXT")
-    private String description;
+    @Column(columnDefinition = "TEXT", nullable = false)
+    private String question;
 
     @Column(nullable = false)
     private String difficulty;
 
-    @Column(columnDefinition = "TEXT")
-    private String content;
-
     public Exercise() {
     }
 
-    public Exercise(String title, String description, String difficulty, String content) {
-        this.title = title;
-        this.description = description;
+    public Exercise(String topic, String question, String difficulty) {
+        this.topic = topic;
+        this.question = question;
         this.difficulty = difficulty;
-        this.content = content;
     }
 
     public Long getId() {
@@ -40,20 +36,20 @@ public class Exercise {
         this.id = id;
     }
 
-    public String getTitle() {
-        return title;
+    public String getTopic() {
+        return topic;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
+    public void setTopic(String topic) {
+        this.topic = topic;
     }
 
-    public String getDescription() {
-        return description;
+    public String getQuestion() {
+        return question;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setQuestion(String question) {
+        this.question = question;
     }
 
     public String getDifficulty() {
@@ -62,14 +58,6 @@ public class Exercise {
 
     public void setDifficulty(String difficulty) {
         this.difficulty = difficulty;
-    }
-
-    public String getContent() {
-        return content;
-    }
-
-    public void setContent(String content) {
-        this.content = content;
     }
 
 }

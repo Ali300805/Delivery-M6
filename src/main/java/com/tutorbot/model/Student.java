@@ -17,15 +17,15 @@ public class Student {
     private String email;
 
     @Column(nullable = false)
-    private String enrollmentNumber;
+    private String level;
 
     public Student() {
     }
 
-    public Student(String name, String email, String enrollmentNumber) {
+    public Student(String name, String email, String level) {
         this.name = name;
         this.email = email;
-        this.enrollmentNumber = enrollmentNumber;
+        this.level = level;
     }
 
     public Long getId() {
@@ -52,12 +52,12 @@ public class Student {
         this.email = email;
     }
 
-    public String getEnrollmentNumber() {
-        return enrollmentNumber;
+    public String getLevel() {
+        return level;
     }
 
-    public void setEnrollmentNumber(String enrollmentNumber) {
-        this.enrollmentNumber = enrollmentNumber;
+    public void setLevel(String level) {
+        this.level = level;
     }
 
 }

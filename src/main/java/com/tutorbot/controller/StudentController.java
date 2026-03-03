@@ -61,4 +61,8 @@ public class StudentController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-}
+    @GetMapping("/level/{level}")
+    public ResponseEntity<List<Student>> getStudentsByLevel(@PathVariable String level) {
+        List<Student> students = studentService.getStudentsByLevel(level);
+        return ResponseEntity.ok(students);
+    }

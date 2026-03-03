@@ -46,4 +46,6 @@ public class StudentService {
         return studentRepository.findByEmail(email);
     }
 
-}
+    public List<Student> getStudentsByLevel(String level) {
+        return studentRepository.findByLevel(level);
+    }

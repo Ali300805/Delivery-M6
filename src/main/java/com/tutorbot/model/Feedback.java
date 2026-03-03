@@ -1,7 +1,6 @@
 package com.tutorbot.model;
 
 import javax.persistence.*;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "feedback")
@@ -17,24 +16,28 @@ public class Feedback {
     @Column(nullable = false)
     private Long exerciseId;
 
-    @Column(columnDefinition = "TEXT")
-    private String feedbackText;
-
-    @Column(nullable = false)
-    private LocalDateTime createdAt;
+    @Column(columnDefinition = "TEXT", nullable = false)
+    private String answer;
 
     @Column(nullable = false)
     private Integer score;
 
+    @Column(columnDefinition = "TEXT")
+    private String message;
+
+    @Column(nullable = false)
+    private Boolean correct;
+
     public Feedback() {
     }
 
-    public Feedback(Long studentId, Long exerciseId, String feedbackText, Integer score) {
+    public Feedback(Long studentId, Long exerciseId, String answer, Integer score, String message, Boolean correct) {
         this.studentId = studentId;
         this.exerciseId = exerciseId;
-        this.feedbackText = feedbackText;
+        this.answer = answer;
         this.score = score;
-        this.createdAt = LocalDateTime.now();
+        this.message = message;
+        this.correct = correct;
     }
 
     public Long getId() {
@@ -61,20 +64,12 @@ public class Feedback {
         this.exerciseId = exerciseId;
     }
 
-    public String getFeedbackText() {
-        return feedbackText;
+    public String getAnswer() {
+        return answer;
     }
 
-    public void setFeedbackText(String feedbackText) {
-        this.feedbackText = feedbackText;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
+    public void setAnswer(String answer) {
+        this.answer = answer;
     }
 
     public Integer getScore() {
@@ -83,6 +78,22 @@ public class Feedback {
 
     public void setScore(Integer score) {
         this.score = score;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public Boolean getCorrect() {
+        return correct;
+    }
+
+    public void setCorrect(Boolean correct) {
+        this.correct = correct;
     }
 
 }

@@ -61,8 +61,8 @@ public class ExerciseController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<Exercise>> searchExercisesByTitle(@RequestParam String title) {
-        List<Exercise> exercises = exerciseService.searchExercisesByTitle(title);
+    public ResponseEntity<List<Exercise>> searchExercisesByTopic(@RequestParam String topic) {
+        List<Exercise> exercises = exerciseService.searchExercisesByTopic(topic);
         return ResponseEntity.ok(exercises);
     }
 

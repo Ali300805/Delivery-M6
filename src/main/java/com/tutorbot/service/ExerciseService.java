@@ -46,8 +46,8 @@ public class ExerciseService {
         return exerciseRepository.findByDifficulty(difficulty);
     }
 
-    public List<Exercise> searchExercisesByTitle(String title) {
-        return exerciseRepository.findByTitleContainingIgnoreCase(title);
+    public List<Exercise> searchExercisesByTopic(String topic) {
+        return exerciseRepository.findByTopicContainingIgnoreCase(topic);
     }
 
 }
